@@ -4,9 +4,15 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
-    "build": "next build --turbopack",
-    "start": "next start",
-    "lint": "eslint"
+    "build": "next build",
+    "start": "NODE_ENV=production node server.js",
+    "build:standalone": "NEXT_OUTPUT_MODE=standalone next build",
+    "start:standalone": "NODE_ENV=production node .next/standalone/server.js",
+    "lint": "eslint",
+    "build:static": "NEXT_OUTPUT_MODE=export next build",
+    "cpanel:zip-static": "npm run build:static && bash scripts/cpanel-static-zip.sh",
+    "cpanel:bundle": "bash scripts/cpanel-bundle.sh",
+    "cpanel:prepare": "npm run build:standalone && npm run cpanel:bundle"
   },
   "dependencies": {
     "next": "15.5.4",

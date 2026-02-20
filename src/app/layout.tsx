@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { RadioProvider } from "@/app/providers/RadioProvider";
 
 export const metadata: Metadata = {
   title: "Ecuashyri - En construcción",
@@ -13,7 +14,11 @@ export default function RootLayout({
 }) {
   return (
     <html lang="es">
-      <body className="body-bg antialiased">{children}</body>
+      <body className="body-bg antialiased">
+        <RadioProvider>
+          {children}
+        </RadioProvider>
+      </body>
     </html>
   );
 }

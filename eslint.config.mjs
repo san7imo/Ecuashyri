@@ -17,8 +17,16 @@ const eslintConfig = [
       ".next/**",
       "out/**",
       "build/**",
+      "cpanel_bundle/**",
+      "cpanel_static/**",
       "next-env.d.ts",
     ],
+  },
+  {
+    files: ["server.js"],
+    rules: {
+      "@typescript-eslint/no-require-imports": "off",
+    },
   },
 ];
 

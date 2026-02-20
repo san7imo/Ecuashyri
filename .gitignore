@@ -19,6 +19,9 @@
 
 # production
 /build
+/cpanel_bundle
+/cpanel_static
+/deploy-ecuashyri-static.zip
 
 # misc
 .DS_Store

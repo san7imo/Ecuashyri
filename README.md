@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ecuashyri Web
 
-## Getting Started
+Sitio hecho con Next.js 15 (App Router).
 
-First, run the development server:
+## Deploy en cPanel sin SSH (ZIP) - Recomendado para tu caso
+
+Como no tienes acceso a terminal en el servidor, usa deploy estatico por ZIP.
+
+### 1) Generar ZIP listo para cPanel (en tu PC)
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run cpanel:zip-static
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Se genera el archivo:
+- `deploy-ecuashyri-static.zip`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 2) Re-crear carpeta de despliegue en cPanel
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Si eliminaron la carpeta `ecuashyri.es`, vuelve a crearla desde `File Manager`.
 
-## Learn More
+Revisa tambien en `Domains` (o `Addon Domains`) que el `Document Root` del dominio apunte a:
+- `public_html/ecuashyri.es`
 
-To learn more about Next.js, take a look at the following resources:
+Si tu dominio principal usa `public_html` directamente, despliega ahi en lugar de `ecuashyri.es`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 3) Subir y extraer el ZIP
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Entra a `File Manager`.
+2. Abre la carpeta destino (`public_html/ecuashyri.es` o `public_html`).
+3. Sube `deploy-ecuashyri-static.zip`.
+4. Extrae el ZIP en esa misma carpeta.
+5. Verifica que queden al mismo nivel:
+- `index.html`
+- `404.html`
+- `/_next`
+- archivos de imagen (`logo1.png`, `banner-top.png`, etc.)
 
-## Deploy on Vercel
+### 4) Probar dominio
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Abre `https://ecuashyri.es`.
+- Si no carga cambios, limpia cache del navegador y del cPanel/CDN (si aplica).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Scripts disponibles
+
+- `npm run dev`: desarrollo local
+- `npm run build`: build normal
+- `npm run start`: arranque Node con `server.js` (cuando hay entorno Node)
+- `npm run build:static`: genera export estatico en `out/`
+- `npm run cpanel:zip-static`: genera ZIP estatico listo para importar
+- `npm run build:standalone`: build standalone
+- `npm run cpanel:prepare`: prepara `cpanel_bundle/` (modo Node/standalone)
